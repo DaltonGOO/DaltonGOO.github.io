@@ -47,9 +47,9 @@ img{max-width:100%}
 .hero h1{font-size:clamp(2.75rem,7vw,4.5rem);line-height:1}
 .hero-text p{font-size:1.2rem;max-width:34rem;margin:1.25rem 0 0}
 .hero .hero-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;font-size:1.0625rem}
-.duct{margin:0;background:#2a2d31;border:1px solid #454b52;border-radius:6px;padding:1.1rem 1.25rem 1.25rem}
-.duct svg{display:block;width:100%;height:auto}
-.duct svg text{font:600 22px "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+figure.duct{margin:0;background:#2a2d31;border:1px solid #454b52;border-radius:6px;padding:1.1rem 1.25rem 1.25rem}
+figure.duct svg{display:block;width:100%;height:auto}
+figure.duct svg text{font:600 22px "Barlow Condensed","Arial Narrow",Arial,sans-serif}
 .dh-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;margin-top:.25rem}
 .dh-in label{display:block}
 .dh-l{display:flex;justify-content:space-between;gap:.5rem}
@@ -58,9 +58,9 @@ img{max-width:100%}
 .dh-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;margin:.75rem 0 0}
 .dh-out dt{color:var(--stool)}
 .dh-out dd{margin:0;font:600 2rem/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;font-variant-numeric:tabular-nums}
-.duct .dh-math{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;margin:.75rem 0 0;padding-top:.75rem;border-top:1px solid #454b52;color:var(--stool);font-variant-numeric:tabular-nums}
-.duct figcaption{margin-top:.6rem;color:var(--stool)}
-.duct figcaption a{color:#fff}
+figure.duct .dh-math{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;margin:.75rem 0 0;padding-top:.75rem;border-top:1px solid #454b52;color:var(--stool);font-variant-numeric:tabular-nums}
+figure.duct figcaption{margin-top:.6rem;color:var(--stool)}
+figure.duct figcaption a{color:#fff}
 .band{padding-block:clamp(2.5rem,6vw,4.5rem)}
 .band>.wrap>p{margin:1.5rem 0 0}
 .tint{background:var(--tint)}
@@ -130,7 +130,7 @@ img{max-width:100%}
 }
 @media(max-width:600px){
   .pair,.steps,.cards,.record,.case{grid-template-columns:minmax(0,1fr)}
-  .duct{padding:.9rem 1rem 1rem}
+  figure.duct{padding:.9rem 1rem 1rem}
   .dh-out dd{font-size:1.7rem}
   .site-head nav{gap:0 .95rem;font-size:.98rem}
   .prose>table thead{display:none}

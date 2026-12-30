@@ -41,12 +41,12 @@
 
 #auto-flow-{{ id | default(value="a") }} .af-results { 
   position:absolute; right:12px; left: calc(66.666% + var(--lane-gap) + 12px);
-  bottom:12px; display:flex; gap:.6rem; flex-wrap:wrap; 
+  bottom:12px; display:flex; gap:.5rem; flex-wrap:wrap; 
   opacity:0; transform:translateY(8px);
   z-index: 2; /* results above chips */
 }
-#auto-flow-{{ id | default(value="a") }} .af-tile { min-width:160px; padding:.6rem .7rem; border:1px solid #e5e7eb; background:#fff; border-radius:.6rem; box-shadow:0 1px 6px rgba(0,0,0,.05); }
-#auto-flow-{{ id | default(value="a") }} .af-tile h5 { margin:0 0 .25rem 0; font-size:12px; color:#374151; font-weight:600; }
+#auto-flow-{{ id | default(value="a") }} .af-tile { flex:1 1 100%; box-sizing:border-box; display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.4rem .7rem; border:1px solid #e5e7eb; background:#fff; border-radius:.6rem; box-shadow:0 1px 6px rgba(0,0,0,.05); }
+#auto-flow-{{ id | default(value="a") }} .af-tile h5 { margin:0; font-size:12px; color:#374151; font-weight:600; }
 #auto-flow-{{ id | default(value="a") }} .af-tile .num { font-size:22px; font-weight:700; }
 
 #auto-flow-{{ id | default(value="a") }} .af-legend { position:absolute; bottom:12px; left:12px; display:flex; gap:.8rem; font-size:11px; color:#6b7280; align-items:center; }
@@ -56,6 +56,7 @@
 #auto-flow-{{ id | default(value="a") }} .af-dot.space { background:var(--space);}
 
 #auto-flow-{{ id | default(value="a") }} .af-svg { position:absolute; inset:0; pointer-events:none; }
+@media (max-width: 640px) { #auto-flow-{{ id | default(value="a") }} .af-results { left:45%; } }
 @media (prefers-reduced-motion: reduce) {
   #auto-flow-{{ id | default(value="a") }} .af-chip, 
   #auto-flow-{{ id | default(value="a") }} .af-results { transition:none !important; animation:none !important; }
