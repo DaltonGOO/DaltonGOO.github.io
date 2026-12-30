@@ -18,6 +18,6 @@ These are free and open source. Use them, change them or take them apart.
 
 **[Model Vanity Metrics](/revitchaoslabs/model-vanity-metrics/)** gives your model a fake score out of 100. It lives with the other [RevitChaosLabs](/revitchaoslabs/) buttons.
 
-These tools come **as-is**, for learning and experimenting, so check the results before you rely on them. They're separate from any [paid work](/work/) I do with a firm.
+These tools come **as-is**, for learning and experimenting, so check the results before you rely on them. They're separate from any paid work I do with a firm.
 
 Have a tool idea? [Email me](mailto:dalton.c.goodwin@gmail.com)

@@ -17,7 +17,6 @@ email = "dalton.c.goodwin@gmail.com"
 # true shows a dotted line under words only Dalton can confirm. Set to false before going live.
 review = false
 nav = [
-  { name = "Work with me", path = "work/" },
   { name = "Portfolio", path = "portfolio/" },
   { name = "Blog", path = "blog/" },
   { name = "About", path = "about/" },

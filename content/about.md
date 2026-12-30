@@ -33,6 +33,4 @@ I want people to be able to see how a tool gets its answer. That's why my add-in
 
 I post on [YouTube](https://www.youtube.com/@TheBIMCoordinator/featured) and [LinkedIn](https://www.linkedin.com/in/dalton-goodwin/), and my code is on [GitHub](https://github.com/DaltonGOO). [This is what I've built](/portfolio/).
 
-If your MEP firm has a tool only one person can run, or needs one built, [here's how I'd help](/work/).
-
 Email: [dalton.c.goodwin@gmail.com](mailto:dalton.c.goodwin@gmail.com)
