@@ -2,12 +2,12 @@
 title = "Something I’ve Been Thinking About: How AE Builds Its Design Technology Systems"
 date = 2025-12-10
 draft = false
+description = "AE is trying to build modern systems with a mindset that wasn't designed for modern systems."
 [extra]
-image = "/images/blog/sbta_how_aec_builds_its_systems/Thumbnail - How AE Builds Its Design Technology Systems.png"
+image = "/images/blog/sbta_how_aec_builds_its_systems/cover.jpg"
 tags = ["bim", "AE", "automation", "data", "technology", "systems thinking"]
 +++
 
-<a href="/blog/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">← Back to Blog</a> | <a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
 
 I’ve been trying to make sense of why design technology inside AE (Architecture and Engineering) firms feels the way it does. Not broken, but kind of… stitched together. A script here, a checklist there, a dashboard someone made two years ago that barely connects to anything else. We keep layering tools on top of tools, and somehow expect that to solve deeper problems.
 
@@ -106,5 +106,3 @@ Just systems that support the work, evolve with the work, and reduce friction in
 
 Maybe none of this solves everything. But it feels like the direction worth exploring.  
 At least, this is where my head’s been at lately.
-
-<a href="/blog/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">← Back to Blog</a> | <a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>

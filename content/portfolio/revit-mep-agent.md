@@ -3,19 +3,13 @@ title = "Revit MEP Agent"
 date = 2025-10-25
 template = "portfolio-page.html"
 draft = false
-extra = { cover = "images/portfolio/revit-mep-agent/cover.png" }
-summary = "Event-driven agent with DTOs, fake server, custom logging, and shared utilities across MEP."
+extra = { cover = "images/portfolio/revit-mep-agent/cover.svg" }
+description = "Connects Revit to code that runs outside it, with logging and a fake server so every message can be tested."
 +++
 
-The **Revit MEP Agent** is a local event-driven system I built to bridge Revit and external computation layers.  
-It’s not a chatbot or automation script, it’s a deterministic agent that observes, interprets, and reacts to model data in real time across multiple MEP disciplines.
-
-
-
+The **Revit MEP Agent** is a local system I built to connect Revit to code that runs outside it. It watches for user actions and model changes, sends the data to a backend, and writes the result back. The same input always gives the same answer.
 
 <!-- more -->
-
----
 
 ## Overview
 
@@ -25,11 +19,7 @@ The goal was to move beyond one-off automations and instead create a framework t
 - Run heavy logic outside of Revit (Rust or Python)
 - Log and test everything deterministically
 
-This became a foundation for how I approach automation across mechanical, electrical, and plumbing workflows.
-
 ![Simple Architecture Diagram of Revit MEP Agent](/images/portfolio/revit-mep-agent/simple-architecture-diagram.png)
-
----
 
 ## Core Features
 
@@ -37,8 +27,6 @@ This became a foundation for how I approach automation across mechanical, electr
 
 The agent is built around an event loop that listens for user actions and model changes.  
 When triggered, it packages up relevant data into DTOs and sends them to a backend service for processing.
-
----
 
 ### Data Transfer Objects (DTOs)
 
@@ -65,7 +53,6 @@ public class CommandRequestDto
     public List<ElementDataDto> Elements { get; set; }
 }
 ```
----
 
 ### Custom Logging
 
@@ -84,13 +71,10 @@ It includes:
 [2024-10-25 14:32:12] [ERROR-REVIT] Parameter "Flow" missing on ElementId 12346
 ```
 
----
-
 ### Fake Server for Testing
 
-I built a **mock Revit Agent server** in Jupyter Notebook to test DTOs, socket behavior, handlers, and error handling inside of Revi0t.  
-This fake server can send simulated JSON commands. Perfect for debugging without needing a live connection to Claud.
-
+I built a **mock Revit Agent server** in Jupyter Notebook to test DTOs, socket behavior, handlers, and error handling inside of Revit.  
+This fake server can send simulated JSON commands. Perfect for debugging without needing a live connection to Claude.
 
 ```python
 # mcp_server.py
@@ -148,7 +132,6 @@ while True:
                     print("Connection reset:", e)
                     break
 ```
----
 
 ### Shared Utilities
 
@@ -158,9 +141,6 @@ The agent ties into a growing library of cross-discipline utilities:
 - Linked element utilities for view templates and references
 
 Each module can run standalone or plug into the agent, giving flexibility for future projects.
-
-
----
 
 ## MEP Integration
 
@@ -172,18 +152,6 @@ The Revit MEP Agent is modular across disciplines:
 
 Each runs through the same DTO and logging backbone, allowing consistent metrics and testable results.
 
----
-
-## Why It Matters
-
-This project represents how I think about AEC automation, not as a bunch of scripts, but as a **system** that captures reasoning and relationships.  
-Every component, from DTOs to the fake server, was built to make logic testable, transparent, and extendable.
-
-It’s a foundation for future agent-based work, where Revit isn’t just a modeler but an intelligent, observable system.
-
----
-
 **Tech Stack:**  
 `C#`, `Python 3`, `SQLite`, `Socket`, `Jupyter Notebook`
 
----

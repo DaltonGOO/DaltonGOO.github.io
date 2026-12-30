@@ -3,8 +3,8 @@ title = "Data Center Generator"
 date = 2025-08-10
 template = "portfolio-page.html"
 draft = false
-extra = { cover = "images/portfolio/data-center-generator/cover.png" }
-summary = "Parametric Dynamo system that generates full data center layouts, data halls, corridors, mechanical, and electrical spaces, based on real project inputs."
+extra = { cover = "images/portfolio/data-center-generator/cover.svg" }
+description = "A Dynamo graph that lays out a data center, from halls and corridors to the mechanical and electrical yards, from a few inputs."
 +++
 
 I like it when tools make the design *clearer*, not noisier.
@@ -29,7 +29,7 @@ Because it turns “tribal knowledge” into something we can test, share, and i
 
 {{ dynamo_viewer(meta="data/dynamo/datacenter/dc_meta_facility_level.json", io="data/dynamo/datacenter/dc_io_facility_level.json", id="dc-facility") }}
 
-What you’re seeing: the *structure* of the generator, not the secret sauce.
+What you’re seeing: the *structure* of the generator.
 
 - Program + site → cooling & power strategies  
 - Strategies feed a layout generator  

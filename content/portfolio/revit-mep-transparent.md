@@ -3,17 +3,21 @@ title = "Revit MEP Transparent"
 date = 2026-07-15
 template = "portfolio-page.html"
 draft = false
-extra = { cover = "images/portfolio/revit-mep-transparent/cover.svg" }
-summary = "A Revit 2026 add-in that replaces the built-in MEP calculation engines with open, readable ones. Pick it in Mechanical Settings and Revit runs code you can audit line by line."
+extra = { cover = "images/portfolio/revit-mep-transparent/cover.png" }
+description = "A Revit 2026 add-in that swaps Revit's hidden duct and pipe math for math you can read. You pick it in Revit's own settings."
 +++
 
 Ask any MEP engineer what Revit does when it sizes a duct and you get a shrug. It computes pressure drop, pipe friction, and fixture demand behind a wall of built-in options (Altshul-Tsal, Colebrook, Haaland) with no way to see the intermediate numbers. Plenty of firms pull the data out and re-run the math in a spreadsheet just to have values they can stamp.
 
-Revit has actually allowed you to replace those engines since 2013, through the External Services framework. It was just never documented or used. This add-in uses it to register calculation servers that show up right next to the built-in ones in Mechanical Settings. Select one and Revit runs this open-source code instead.
+Revit has actually allowed you to replace those engines since 2013, through the External Services framework. It's easy to miss. This add-in uses it to register calculation servers that show up right next to the built-in ones in Mechanical Settings. Select one and Revit runs this open-source code instead.
 
-<a href="https://github.com/DaltonGOO/RevitMEPTransparent" class="hero-btn" style="margin:.5rem 0 1rem;display:inline-block;" target="_blank" rel="noopener">View on GitHub &#8594;</a>
+<a href="https://github.com/DaltonGOO/RevitMEPTransparent" class="hero-btn" target="_blank" rel="noopener">View on GitHub &#8594;</a>
 
 <!-- more -->
+
+![Revit's Mechanical Settings window, with Transparent Duct Straight Pressure Drop in the list of calculation methods next to Autodesk's three](/images/portfolio/revit-mep-transparent/revit-mechanical-settings.png)
+
+Here it is in Revit's own Mechanical Settings, in the same list as Autodesk's three methods.
 
 ## Try the duct calculation
 

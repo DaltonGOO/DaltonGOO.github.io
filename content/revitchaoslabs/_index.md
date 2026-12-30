@@ -5,7 +5,6 @@ template = "revitchaoslabs.html"
 page_template = "revitchaoslabs-page.html"
 +++
 
-<a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
 
 Welcome to **RevitChaosLabs**!  
 A collection of ridiculous, experimental, and fun Revit buttons.  

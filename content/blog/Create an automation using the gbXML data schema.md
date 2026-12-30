@@ -7,7 +7,6 @@ image = "/images/blog/what_revit_does_not_show/Thumbnail - What Revit Does Not  
 tags = ["revit", "bim", "aec", "automation", "data", "visualization"]
 
 +++
-<a href="/blog/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">← Back to Blog</a> | <a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
 
 From Revit's opaque model data to explorable structures that let us see how our models actually work.
 
@@ -196,7 +195,6 @@ When you structure it, you gain insight.
 When you automate with that insight, you get tools that *understand* what they’re helping you build.
 
 
-<a href="/blog/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">← Back to Blog</a> | <a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
 
 
 

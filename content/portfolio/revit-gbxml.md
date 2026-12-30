@@ -4,14 +4,14 @@ date = 2026-04-20
 template = "portfolio-page.html"
 draft = false
 extra = { cover = "images/portfolio/revit-gbxml/cover.svg" }
-summary = "A Revit 2025/2026 add-in that writes gbXML tuned for Carrier HAP. It pairs interior surfaces, positions openings in the surface frame, and synthesizes plenums, so the file imports clean instead of needing hand repair."
+description = "A Revit 2025 and 2026 add-in that writes a cleaner load model file for Carrier HAP, so it doesn't need repair by hand."
 +++
 
 Revit already exports gbXML. The trouble is what comes out does not sit well with Carrier HAP: interior surfaces do not pair up, openings land outside their host frame, and the vertical gaps between floors come across as holes. The result is a file that imports with silent geometry errors, so the energy model starts as a cleanup job.
 
 This add-in writes a leaner gbXML aimed at exactly what HAP consumes. It targets Revit 2025 and 2026 and HAP v6.2 or newer (gbXML v6.01 / v8.01).
 
-<a href="https://github.com/DaltonGOO/revit-gbxml" class="hero-btn" style="margin:.5rem 0 1rem;display:inline-block;" target="_blank" rel="noopener">View on GitHub &#8594;</a>
+<a href="https://github.com/DaltonGOO/revit-gbxml" class="hero-btn" target="_blank" rel="noopener">View on GitHub &#8594;</a>
 
 <!-- more -->
 

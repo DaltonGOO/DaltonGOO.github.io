@@ -1,5 +1,5 @@
 <style>
-.rvt-3d { width: 100%; height: 420px; border: 1px solid #e5e7eb; border-radius: .75rem; position: relative;
+.rvt-3d { width: 100%; height: clamp(300px, 45vw, 420px); border: 1px solid #e5e7eb; border-radius: .75rem; position: relative;
   overscroll-behavior: contain;
 }
 .rvt-3d .hud { position:absolute; top:.5rem; left:.5rem; background:rgba(0,0,0,.55); color:#fff; padding:.35rem .5rem; border-radius:.4rem; font:12px ui-sans-serif,system-ui }
@@ -9,11 +9,11 @@
 
 <div id="p5-rvt-{{ id | default(value="a") }}" class="rvt-3d"
      data-src='{{ get_url(path=data | default(value="data/model_snapshot.json")) }}'>
-  <div class="hud">Left-drag: orbit</div>
+  <div class="hud">Drag to turn it</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/p5@1.9.3/lib/p5.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/p5.easycam@1.0.1/p5.easycam.min.js"></script>
+<script src="{{ get_url(path='vendor/p5/p5.min.js') }}"></script>
+<script src="{{ get_url(path='vendor/p5/p5.easycam.min.js') }}"></script>
 
 <script>
 (function mount(containerId){
@@ -87,7 +87,7 @@
 
       makeSketch();
     })
-    .catch(err => showErr('3D preview failed: ' + err));
+    .catch(() => showErr('This 3D view needs WebGL, and this browser has it turned off.'));
 
   function makeSketch(){
     new p5(p => {

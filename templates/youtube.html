@@ -1,35 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1 id="hero-title">{{ section.title }}</h1>
-<span class="title-underline"></span>
-
-<a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">&larr; Home</a>
+<h1>{{ section.title }}</h1>
 
 <p class="yt-section-desc">
   Video breakdowns, lessons learned, and extras from
   <a href="https://www.youtube.com/@TheBIMCoordinator" target="_blank" rel="noopener">The BIM Coordinator</a> channel.
 </p>
 
+{% if section.pages | length == 0 %}
+<p><a class="btn" href="https://www.youtube.com/@TheBIMCoordinator">Watch on YouTube</a></p>
+{% else %}
 <input type="text" id="searchInput" placeholder="Search videos..." class="search-bar">
 
-<div class="yt-grid" id="ytList">
+<div class="cards" id="ytList">
   {% for page in section.pages %}
     <div class="yt-card">
-      <a href="{{ page.permalink }}">
+      <a class="card" href="{{ page.permalink }}">
         {% if page.extra.youtube_id %}
           <img
             src="https://img.youtube.com/vi/{{ page.extra.youtube_id }}/mqdefault.jpg"
             alt="Thumbnail for {{ page.title }}"
-            class="yt-thumb"
+           
             loading="lazy">
         {% elif page.extra.image %}
-          <img src="{{ page.extra.image }}" alt="Thumbnail for {{ page.title }}" class="yt-thumb" loading="lazy">
+          <img src="{{ page.extra.image }}" alt="Thumbnail for {{ page.title }}" loading="lazy">
         {% endif %}
-        <h2 class="yt-title">{{ page.title }}</h2>
-        <p class="meta">{{ page.date | date(format="%B %d, %Y") }}</p>
+        <h3 class="yt-title">{{ page.title }}</h3>
+        <p class="meta">{{ page.date | date(format="%B %-d, %Y") }}</p>
         {% if page.summary %}
-          <p class="yt-summary">{{ page.summary | safe }}</p>
+          <p>{{ page.summary | safe }}</p>
         {% endif %}
       </a>
     </div>
@@ -45,4 +45,5 @@
     });
   });
 </script>
+{% endif %}
 {% endblock content %}

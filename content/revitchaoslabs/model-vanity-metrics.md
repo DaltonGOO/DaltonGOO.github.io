@@ -6,7 +6,6 @@ draft = false
 [extra]
 tags = ["Revit", "ChaosLabs", "Metrics", "Vanity"]
 +++
-<a href="/revitchaoslabs/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">← Back to RevitChaosLabs</a> | <a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
 
 ## What this tool does
 

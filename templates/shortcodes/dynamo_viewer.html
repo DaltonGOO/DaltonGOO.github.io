@@ -1,14 +1,9 @@
 <!-- templates/shortcodes/dynamo_viewer.html -->
-<!DOCTYPE html>
 <style>
-  html, body { margin:0; padding:0 }
-  .dyn-cy {
-    width: 100%;
-    height: 720px; /* taller */
-    border: 1px solid #e5e7eb;
-    border-radius: .75rem;
-    background: #0b1220;
-  }
+  .dyn-wrap { overflow-x: auto; border-radius: 4px; background: #222; margin: 1.5rem 0 }
+  .dyn-cy { width: 100%; min-width: 860px; height: 480px; background: #222 }
+  .dyn-note { display: none; margin: 1.5rem 0 -1rem; font-size: .95rem }
+  @media (max-width: 900px) { .dyn-cy { pointer-events: none } .dyn-note { display: block } } /* leave touches to page scrolling */
   .dyn-tip {
     position: fixed; z-index: 9999; max-width: 420px; padding: 10px 12px; border-radius: 8px;
     font: 13px system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial;
@@ -17,12 +12,13 @@
   }
 </style>
 
-<div id="dyn-cy-{{ id | default(value="a") }}" class="dyn-cy"
+<p class="dyn-note">Swipe sideways to see all of it.</p>
+<div class="dyn-wrap" tabindex="0" role="group" aria-label="Diagram of the Dynamo graph. The text around it says what each part does."><div id="dyn-cy-{{ id | default(value="a") }}" class="dyn-cy"
      data-meta='{{ get_url(path=meta) }}'
-     data-io='{{ get_url(path=io) }}'></div>
+     data-io='{{ get_url(path=io) }}'></div></div>
 <div id="dyn-tip-{{ id | default(value="a") }}" class="dyn-tip"></div>
 
-<script src="https://unpkg.com/cytoscape@3.24.0/dist/cytoscape.min.js"></script>
+<script src="{{ get_url(path='vendor/cytoscape/cytoscape.min.js') }}"></script>
 <script>
 (async function mount(containerId, tipId){
   const el = document.getElementById(containerId);
@@ -31,18 +27,18 @@
 
   // ---- layout & sizing config ----
   const CFG = {
-    scale: 1.35,       // spread preset X/Y
+    scale: 1.12,       // spread preset X
     xShift: 40,
     yShift: 20,
-    minW: 280,         // node width bounds
-    maxW: 600,
+    minW: 236,         // node width bounds
+    maxW: 260,
     baseWPerChar: 10,  // width growth vs label length
-    baseH: 98,         // base height for title/padding
-    perPinH: 22,       // extra height per pin (max of sides)
-    portOffset: 26,    // distance from node edge to port dot
-    labelInset: 52,    // distance from edge to pin label
-    pinStepMin: 22,    // vertical spacing for pins
-    pinStepMax: 30
+    baseH: 64,         // base height for title/padding
+    perPinH: 24,       // extra height per pin (max of sides)
+    portOffset: 14,    // distance from node edge to port dot
+    labelInset: 12,    // distance from edge to pin label
+    pinStepMin: 24,    // vertical spacing for pins
+    pinStepMax: 24
   };
 
   // read paths from attributes (static files on GitHub Pages)
@@ -134,11 +130,16 @@
 
     const inputs = nodeIO.inputs, outputs = nodeIO.outputs;
 
+    // wide enough for the longest pin name on each side
+    const long = pins => Math.max(0, ...pins.map(q => (q.name || '').length));
+    baseW = Math.max(baseW, (long(inputs) + long(outputs)) * 8.4 + 60);
+    elements[elements.length-1].data.w = baseW;
     // grow height based on pin count (max of sides)
     const pinsMax = Math.max(inputs.length, outputs.length);
     baseH = Math.max(baseH, CFG.baseH + Math.max(0, pinsMax) * CFG.perPinH);
     // update stored height for this node element
     elements[elements.length-1].data.h = baseH;
+    elements[elements.length-1].data.ty = -(baseH/2) + 20;
 
     const inStep  = inputs.length
       ? Math.min(CFG.pinStepMax, Math.max(CFG.pinStepMin, (baseH - 28) / Math.max(1, inputs.length  - 1)))
@@ -147,8 +148,8 @@
       ? Math.min(CFG.pinStepMax, Math.max(CFG.pinStepMin, (baseH - 28) / Math.max(1, outputs.length - 1)))
       : Math.max(CFG.pinStepMin, 20);
 
-    const inTopY  = cy - ((inputs.length  - 1) * inStep) / 2;
-    const outTopY = cy - ((outputs.length - 1) * outStep) / 2;
+    const inTopY  = cy + 14 - ((inputs.length  - 1) * inStep) / 2;
+    const outTopY = cy + 14 - ((outputs.length - 1) * outStep) / 2;
 
     const portOffset = CFG.portOffset, labelInset = CFG.labelInset;
     const leftXOutside  = cx - baseW/2 - portOffset;
@@ -198,20 +199,22 @@
     style: [
       { selector: 'node[kind="node"], node[kind="code"]',
         style: {
-          'shape':'round-rectangle','background-color':'#2876c9','border-width':4,'border-color':'#1f5da0',
-          'label':'data(label)','text-valign':'top','text-margin-y':8,'text-halign':'center','color':'#fff',
-          'font-weight':'bold','font-size':16,'text-wrap':'wrap','text-max-width':'data(w)',
-          'width':'data(w)','height':'data(h)','padding':'10px','z-index':0
+          'shape':'round-rectangle','background-color':'#33383e','border-width':2,'border-color':'#008cff',
+          'label':'data(label)','text-valign':'center','text-margin-y':'data(ty)','text-halign':'center','color':'#fff',
+          'font-family':'Barlow, sans-serif','font-weight':600,'font-size':18,'text-wrap':'wrap','text-max-width':'data(w)',
+          'width':'data(w)','height':'data(h)','padding':'0px','z-index':0
         }},
       { selector: 'node[role="port-in"], node[role="port-out"]',
-        style: { 'shape':'ellipse','width':10,'height':10,'background-color':'#0b3e7a','border-width':2,'border-color':'#cfe5ff','events':'no' }},
+        style: { 'shape':'ellipse','width':10,'height':10,'background-color':'#222','border-width':2,'border-color':'#c3cfdb','events':'no' }},
       { selector: 'node[role ^= "port-label"]',
-        style: { 'background-opacity':0,'label':'data(label)','text-halign':'center','text-valign':'center','color':'#fff','font-size':14,'events':'no' }},
+        style: { 'background-opacity':0,'width':1,'height':1,'label':'data(label)','text-valign':'center','color':'#c3cfdb','font-family':'Barlow, sans-serif','font-size':16,'events':'no' }},
+      { selector: 'node[role = "port-label-in"]', style: { 'text-halign':'right' }},
+      { selector: 'node[role = "port-label-out"]', style: { 'text-halign':'left' }},
       { selector: 'edge',
-        style: { 'width':2, 'curve-style':'bezier','line-color':'#a9c5ff','target-arrow-color':'#a9c5ff','target-arrow-shape':'triangle','opacity':0.9 } }
+        style: { 'width':2, 'curve-style':'bezier','line-color':'#8a99a8','target-arrow-color':'#8a99a8','target-arrow-shape':'triangle','opacity':0.9 } }
     ],
     layout: { name: 'preset' },
-    wheelSensitivity: 0.2
+    userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false
   });
 
   cy.nodes('[role ^= "port"]').ungrabify().unselectify();
@@ -264,28 +267,20 @@
   cy.on('mousemove','node[kind]',(e)=>{ if (tip.style.display==='block') positionTip(e.renderedPosition || e.target.renderedPosition()); });
   cy.on('drag', 'node[kind]', hideTip);
 
-  // --- optional: relax pass to gently push nodes apart, then fit
-  function relax(minDist=260, steps=2){
-    for(let s=0; s<steps; s++){
-      const ns = cy.nodes('node[kind]');
-      for (let i=0;i<ns.length;i++){
-        for (let j=i+1;j<ns.length;j++){
-          const a=ns[i], b=ns[j];
-          const dx=b.position('x')-a.position('x');
-          const dy=b.position('y')-a.position('y');
-          const d=Math.hypot(dx,dy) || 1;
-          if (d < minDist){
-            const push=(minDist-d)/2;
-            const ux=dx/d, uy=dy/d;
-            a.position({x:a.position('x')-ux*push, y:a.position('y')-uy*push});
-            b.position({x:b.position('x')+ux*push, y:b.position('y')+uy*push});
-          }
-        }
-      }
-      // re-glue ports/labels after nudging
-      cy.nodes('node[kind]').forEach(n => repositionChildren(n.id()));
-    }
+  // stack each column with even gaps so no two boxes overlap, then fit
+  function stack(gap){
+    const cols = {};
+    cy.nodes('node[kind]').forEach(n => { const x = Math.round(n.position('x')); (cols[x] = cols[x] || []).push(n); });
+    let x = 0;
+    Object.keys(cols).map(Number).sort((a,b) => a - b).forEach(k => {
+      const col = cols[k], w = Math.max(...col.map(n => n.data('w')));
+      x += w / 2;
+      col.sort((a,b) => a.position('y') - b.position('y'));
+      let y = -(col.reduce((t,n) => t + n.data('h'), 0) + gap * (col.length - 1)) / 2;
+      col.forEach(n => { n.position({ x, y: y + n.data('h') / 2 }); y += n.data('h') + gap; repositionChildren(n.id()); });
+      x += w / 2 + 100;
+    });
   }
-  cy.ready(()=>{ relax(260, 2); cy.fit(cy.$('node[kind]'), 60); });
+  cy.ready(()=>{ stack(26); el.style.height = Math.min(620, Math.max(360, el.clientWidth * cy.elements().boundingBox().h / cy.elements().boundingBox().w + 40)) + 'px'; cy.resize(); cy.fit(cy.elements(), 20); });
 })("dyn-cy-{{ id | default(value='a') }}", "dyn-tip-{{ id | default(value='a') }}");
 </script>

@@ -1,35 +1,107 @@
 {% extends "base.html" %}
 
-{% block content %}
-
-<div class="site-hero">
-  <div class="hero-icon">
-    <img src="/images/v4.png" alt="Logo" style="width:54px;height:54px;display:block;margin:0 auto;">
+{% block main %}
+{% set folio = get_section(path="portfolio/_index.md") %}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>I build design tools and get people using them</h1>
+      <p>I’m Dalton Goodwin. I’ve spent about ten years around BIM, at firms with architects and engineers under one roof, at an engineering-only firm, and in construction. I’ve rolled out tools inside design firms.</p>
+      <p>If somebody at your MEP firm built a tool that only they can run, I can get it working for the whole team.</p>
+      <p class="hero-links">
+        <a class="btn" href="{{ get_url(path='portfolio/') }}">See what I’ve built</a>
+        <a class="btn quiet" href="{{ get_url(path='work/') }}">Work with me</a>
+      </p>
+    </div>
+    {% include "partials/duct_hero.html" %}
   </div>
+</section>
 
-  <!-- Give the H1 the id expected by the hero animation -->
-  <h1 id="hero-title" class="site-title">Observation Room</h1>
-  <span class="title-underline"></span>
-
-  <p class="site-desc">
-    Welcome! Explore automation, design, code, and creative tools.<br>
-    This is my space for sharing projects, experiments, and ideas.
-  </p>
-
-  
-
-  <div class="hero-links">
-    <a href="{{ get_url(path='blog/') }}" class="hero-btn">Blog</a>
-    <a href="{{ get_url(path='tools/') }}" class="hero-btn">Tools</a>
-    
-    <a href="{{ get_url(path='youtube/') }}" class="hero-btn">YouTube</a>
-    <a href="{{ get_url(path='about/') }}" class="hero-btn">About</a>
-    <a href="{{ get_url(path='revitchaoslabs/') }}" class="hero-btn">RevitChaosLabs</a>
+<section class="band">
+  <div class="wrap">
+    <h2>Tools you can open up</h2>
+    <p class="lead">These are free, and the code is public. Each page says what works and what doesn’t yet.</p>
+    <div class="feature">
+      <a class="shot" href="{{ get_url(path='portfolio/revit-mep-transparent/') }}"><img src="{{ get_url(path='images/portfolio/revit-mep-transparent/revit-mechanical-settings.png') }}" width="651" height="517" alt="Revit’s Mechanical Settings window. The list of duct calculation methods shows Autodesk’s three, with Transparent Duct Straight Pressure Drop added below them."></a>
+      <div>
+        <h3><a href="{{ get_url(path='portfolio/revit-mep-transparent/') }}">Revit MEP Transparent</a></h3>
+        <p>Revit gives you a pressure drop without showing the steps. This add-in puts a method you can read in the same list as Autodesk’s, inside Revit’s own settings. An engineer can check every step before putting their name on it.</p>
+        <p class="status">Straight duct, straight pipe and fixture flow work today. Fittings aren’t done.</p>
+        <p class="links"><a href="{{ get_url(path='portfolio/revit-mep-transparent/') }}">Try the full calculation</a> <a href="https://github.com/DaltonGOO/RevitMEPTransparent">Read the code</a></p>
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <a href="{{ get_url(path='portfolio/revit-gbxml/') }}"><img src="{{ get_url(path='images/portfolio/revit-gbxml/cover.svg') }}" width="640" height="300" alt="Section through two rooms, one above the other, with the space between the floors filled in." loading="lazy"></a>
+        <h3><a href="{{ get_url(path='portfolio/revit-gbxml/') }}">gbXML Exporter for HAP</a></h3>
+        <p>Revit’s export often needs repair before Carrier HAP will use it. This one pairs up the surfaces and fills the gaps between floors, so the load model starts clean.</p>
+        <p class="status">Beta, for Revit 2025 and 2026.</p>
+        <p class="links"><a href="{{ get_url(path='portfolio/revit-gbxml/') }}">See the difference</a> <a href="https://github.com/DaltonGOO/revit-gbxml">Read the code</a></p>
+      </div>
+      <div>
+        <a href="{{ get_url(path='portfolio/revit-orchestrator/') }}"><img src="{{ get_url(path='images/portfolio/revit-orchestrator/cover.svg') }}" width="640" height="300" alt="A request passes a check, then a router, before it reaches Revit." loading="lazy"></a>
+        <h3><a href="{{ get_url(path='portfolio/revit-orchestrator/') }}">Revit Orchestrator</a></h3>
+        <p>Lets an AI assistant run Revit tools. Every request gets checked before it touches the model, and every change gets logged.</p>
+        <p class="status">Early release, for Revit 2025 and 2026.</p>
+        <p class="links"><a href="{{ get_url(path='portfolio/revit-orchestrator/') }}">Follow a request through it</a> <a href="https://github.com/DaltonGOO/Revit-Orchestrator">Read the code</a></p>
+      </div>
+    </div>
+    <p><a href="{{ get_url(path='portfolio/') }}">See everything I’ve built</a></p>
   </div>
-</div>
+</section>
 
-<!-- div id="pulse"><span></span><span></span><span></span></div>
+<section class="band tint">
+  <div class="wrap">
+    <h2>What I’ve done inside design firms</h2>
+    <p class="lead">Most of my work belongs to the firms I did it for, so I can’t show it here. This is what it was.</p>
+    <div class="case">
+      <div>
+        <h3>A duct script, counted</h3>
+        <p>Designers were typing duct sizes and airflow from Revit into Excel by hand.</p>
+        <p>I built a script for the common cases, and we logged every run. When somebody got stuck, I got on a call with them and we fixed it.</p>
+      </div>
+      <dl>
+        <div><dt>people ran it</dt><dd>About 40</dd></div>
+        <div><dt>runs logged</dt><dd>About 1,000</dd></div>
+        <div><dt>for one set of calcs by hand, a designer told us</dt><dd>Over 2 days</dd></div>
+      </dl>
+    </div>
+    <ul class="record">
+      <li><b>Dynamo at two firms, Navisworks at two.</b> I rolled them out, then built the support, upkeep and automation behind them so they could grow.</li>
+      <li><b>A specialist BIM team.</b> I ran the team, its budget and its plan for which applications to use.</li>
+      <li><b>Dashboards tied to labor codes.</b> Operations directors could see tool work in their own terms.</li>
+      <li><b>Plumbing isometrics straight out of Revit.</b> Nobody had to redraw them in AutoCAD.</li>
+    </ul>
+    <p><a href="{{ get_url(path='about/') }}">My background and talks</a></p>
+  </div>
+</section>
 
+<section class="band">
+  <div class="wrap">
+    <h2>How a job goes</h2>
+    <ol class="steps">
+      <li><h3>Start with what you have</h3><p>I look at the tools your people built or bought, and talk to whoever uses them. If none of them fits, I build one.</p></li>
+      <li><h3>Test it and fix it</h3><p>I run it on work you already know the answer to, then fix what comes up most.</p></li>
+      <li><h3>Get one team using it</h3><p>On a live project, with someone on your side who owns it. I change what annoys them.</p></li>
+      <li><h3>Show what changed</h3><p>We count before and after. If it didn’t help, I’ll tell you.</p></li>
+    </ol>
+    <p><a class="btn" href="{{ get_url(path='work/') }}">Work with me</a></p>
+  </div>
+</section>
 
-
-{% endblock content %}
+<section class="band room">
+  <div class="wrap">
+    <h2>The Observation Room</h2>
+    <p>Where I put posts, videos and experiments.</p>
+    {% set blog = get_section(path="blog/_index.md") %}
+    <ul class="rows">
+      {% for post in blog.pages | slice(end=3) %}
+      <li><a href="{{ post.permalink }}">{{ post.title }}</a><span>{{ post.date | date(format="%b %Y") }}</span></li>
+      {% endfor %}
+      {% set yt = get_section(path="youtube/_index.md") %}
+      <li><a href="{% if yt.pages | length > 0 %}{{ get_url(path='youtube/') }}{% else %}https://www.youtube.com/@TheBIMCoordinator{% endif %}">The BIM Coordinator on YouTube</a><span>Videos</span></li>
+      <li><a href="{{ get_url(path='revitchaoslabs/') }}">RevitChaosLabs, ridiculous Revit buttons</a><span>For fun</span></li>
+    </ul>
+  </div>
+</section>
+{% endblock main %}

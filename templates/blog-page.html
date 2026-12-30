@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1 class="title">
-  {{ page.title }}
-</h1>
-<p class="subtitle"><strong>{{ page.date }}</strong></p>
-{{ page.content | safe }}
+<p class="back"><a href="{{ get_url(path='blog/') }}">All posts</a></p>
+<h1>{{ page.title }}</h1>
+<p class="meta">{{ page.date | date(format="%B %-d, %Y") }}</p>
+<div class="prose">
+  {{ page.content | safe }}
+</div>
 {% endblock content %}

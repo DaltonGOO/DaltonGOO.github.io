@@ -1,0 +1,45 @@
+<figure class="duct" id="duct-hero">
+  <svg viewBox="0 0 560 210" role="img" aria-label="A round duct drawn from the side. It gets wider and narrower as you change the diameter.">
+    <defs><clipPath id="duct-clip"><rect class="dh-clip" x="30" y="70" width="430" height="70"/></clipPath></defs>
+    <rect class="dh-body" x="30" y="70" width="430" height="70" fill="#33383e"/>
+    <g clip-path="url(#duct-clip)" class="dh-air" stroke="#008cff" stroke-width="4" stroke-linecap="round" fill="none"></g>
+    <g class="dh-shell" stroke="#c3cfdb" stroke-width="3" fill="none"></g>
+    <g class="dh-dim" stroke="#c3cfdb" stroke-width="1.5" fill="none"></g>
+    <text class="dh-dtext" x="498" y="110" fill="#fff"></text>
+  </svg>
+  <div class="dh-in">
+    <label for="dh-q"><span class="dh-l"><span>Airflow</span><output class="dh-q" for="dh-q"></output></span><input id="dh-q" type="range" min="100" max="4000" step="50" value="800"></label>
+    <label for="dh-d"><span class="dh-l"><span>Diameter</span><output class="dh-d" for="dh-d"></output></span><input id="dh-d" type="range" min="6" max="30" step="1" value="12"></label>
+  </div>
+  <dl class="dh-out">
+    <div><dt>Pressure drop per 100 ft</dt><dd class="dh-rate"></dd></div>
+    <div><dt>Air speed</dt><dd class="dh-v"></dd></div>
+  </dl>
+  <p class="dh-math"><span class="dh-f"></span><span class="dh-p"></span></p>
+  <figcaption>This is the duct math from my Revit add-in, running here. Galvanized round duct, straight run. <a href="{{ get_url(path='portfolio/revit-mep-transparent/') }}">See it inside Revit</a></figcaption>
+</figure>
+<script src="{{ get_url(path='js/duct.js') }}"></script>
+<script>
+(function () {
+  var root = document.getElementById('duct-hero'), $ = function (c) { return root.querySelector('.' + c); };
+  var q = document.getElementById('dh-q'), d = document.getElementById('dh-d');
+  function draw() {
+    var Q = +q.value, D = +d.value, r = ductDrop(Q, D, 100, 0.0003), h = 20 + D / 30 * 150, top = 105 - h / 2, end = top + h, i, s = '';
+    ['dh-body', 'dh-clip'].forEach(function (c) { $(c).setAttribute('y', top); $(c).setAttribute('height', h); });
+    for (i = 30; i <= 460; i += 143.3) s += 'M' + i + ' ' + (top - 7) + 'V' + (end + 7);
+    $('dh-shell').innerHTML = '<path d="M30 ' + top + 'H460M30 ' + end + 'H460' + s + '"/>';
+    var lines = Math.max(1, Math.round(h / 34)), dash = Math.min(62, 10 + r.V / 60), a = '';
+    for (i = 0; i < lines; i++) a += '<path d="M' + (44 + (i % 2) * 22) + ' ' + (top + h * (i + 0.5) / lines) + 'H455" stroke-dasharray="' + dash + ' ' + 34 + '"/>';
+    $('dh-air').innerHTML = a;
+    $('dh-dim').innerHTML = '<path d="M484 ' + top + 'V' + end + 'M477 ' + top + 'h14M477 ' + end + 'h14"/>';
+    $('dh-dtext').textContent = D + ' in';
+    $('dh-q').textContent = Q.toLocaleString('en-US') + ' CFM';
+    $('dh-d').textContent = D + ' in';
+    $('dh-rate').textContent = (r.rate < 0.001 ? 'under 0.001' : r.rate.toFixed(r.rate < 1 ? 3 : 1)) + ' in. wg';
+    $('dh-v').textContent = Math.round(r.V).toLocaleString('en-US') + ' fpm';
+    $('dh-f').textContent = 'friction factor f = ' + r.f.toFixed(4);
+    $('dh-p').textContent = 'ΔP = f × (L ÷ D) × (V ÷ 4005)²';
+  }
+  q.addEventListener('input', draw); d.addEventListener('input', draw); draw();
+})();
+</script>

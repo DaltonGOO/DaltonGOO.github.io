@@ -2,107 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>MyBlog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page and page.title %}{% set heading = page.title %}{% elif section and section.title %}{% set heading = section.title %}{% else %}{% set heading = "" %}{% endif %}
+  {% if page and page.description %}{% set about = page.description %}{% elif section and section.description %}{% set about = section.description %}{% else %}{% set about = config.description %}{% endif %}
+  <title>{% if heading %}{{ heading }} | {{ config.title }}{% else %}{{ config.title }}{% endif %}</title>
+  <meta name="description" content="{{ about }}">
+  <meta property="og:title" content="{% if heading %}{{ heading }}{% else %}{{ config.title }}{% endif %}">
+  <meta property="og:description" content="{{ about }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+  <meta property="og:image" content="{{ get_url(path='images/share.png') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{{ get_url(path='images/v4.png') }}">
+  <link rel="preload" href="{{ get_url(path='fonts/barlow-condensed-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
-  <style>
-    /* progress bar */
-    #progress-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:currentColor}
-    /* underline strip (insert right after article H1) */
-    .title-underline{display:block;height:2px;width:0;background:currentColor;margin:.5rem 0 1.25rem}
-    /* hero splitting */
-    .word{display:inline-block;will-change:transform,opacity}
-  </style>
 </head>
 
-<body>
-  <section class="section">
-    <div class="container">
+<body{% if config.extra.review %} class="review"{% endif %}>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="{{ get_url(path='/') }}">
+        <img src="{{ get_url(path='images/v4.png') }}" alt="" width="44" height="44">
+        <span>{{ config.title }}</span>
+      </a>
+      <nav aria-label="Main">
+        {% set here = current_path | default(value="/") %}
+        {% for item in config.extra.nav %}
+        <a href="{{ get_url(path=item.path) }}"{% if here is starting_with(item.path) or here is starting_with("/" ~ item.path) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}
+    <div class="wrap page">
       {% block content %}{% endblock content %}
     </div>
-  </section>
+    {% endblock main %}
+  </main>
 
-  <!-- Anime.js (v4 UMD) -->
-  <script src="/vendor/anime/anime.umd.min.js"></script>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="foot-ask">Got a tool only one person can run? <a href="mailto:{{ config.extra.email }}?subject=A%20tool%20at%20our%20firm">Email me</a>.</p>
+      <p>{{ config.extra.email }}</p>
+      <p>The BIM Coordinator is run by Goodwin Labs LLC.</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://www.youtube.com/@TheBIMCoordinator">YouTube</a>
+        <a href="https://www.linkedin.com/in/dalton-goodwin/">LinkedIn</a>
+        <a href="https://github.com/DaltonGOO">GitHub</a>
+        <a href="{{ get_url(path='revitchaoslabs/') }}">RevitChaosLabs</a>
+      </nav>
+    </div>
+  </footer>
 
-  <!-- Site JS that uses Anime should come AFTER the include -->
   <script>
-    const { animate, stagger } = anime;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ---- helpers ----
-    function splitWords(el){
-      if(!el) return [];
-      const words = (el.textContent || '').trim().split(/\s+/);
-      el.textContent = '';
-      return words.map(w=>{
-        const span = document.createElement('span');
-        span.className = 'word';
-        span.textContent = w + ' ';
-        el.appendChild(span);
-        return span;
-      });
-    }
-
-    // ---- homepage hero (looks for #hero-title) ----
-    function heroReveal(){
-      const h = document.querySelector('#hero-title');
-      if(!h) return;
-      if(prefersReduced){ h.style.opacity = 1; return; }
-      const parts = splitWords(h);
-      animate(parts, { opacity: [0,1], translateY: [12,0] }, { duration: 500, delay: (_,i)=> i*45, easing: 'easeOutCubic' });
-    }
-
-    // ---- article underline (looks for .title-underline) ----
-    function titleUnderline(){
-      const u = document.querySelector('.title-underline');
-      if(!u) return;
-      if(prefersReduced){ u.style.width = '100%'; return; }
-      animate(u, { width: ['0%','100%'] }, { duration: 650, easing: 'easeOutCubic' });
-    }
-
-    // ---- reading progress (adds bar if not present) ----
-    function readingProgress(){
-      let bar = document.getElementById('progress-bar');
-      if(!bar){
-        bar = document.createElement('div');
-        bar.id = 'progress-bar';
-        document.body.appendChild(bar);
-      }
-      const update = ()=>{
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-        if(prefersReduced){ bar.style.width = pct + '%'; return; }
-        animate(bar, { width: pct + '%' }, { duration: 120, easing: 'linear' });
-      };
-      update();
-      window.addEventListener('scroll', update, { passive:true });
-      window.addEventListener('resize', update);
-    }
-
-    // ---- system pulse (looks for #pulse span elements) ----
-    function initPulse(){
-      const dots = document.querySelectorAll('#pulse span');
-      if (dots.length === 0) return;
-      if (prefersReduced){ dots.forEach(d => d.style.opacity = 1); return; }
-      animate(dots, { opacity: [0.2, 1], scale: [1, 1.4] }, {
-        delay: stagger(250, { direction: 'alternate' }),
-        duration: 700,
-        easing: 'easeInOutSine',
-        loop: true,
-        direction: 'alternate'
-      });
-    }
-
-    // ---- on load ----
-    document.addEventListener('DOMContentLoaded', ()=>{
-      heroReveal();
-      titleUnderline();
-      readingProgress();
-      initPulse();   // ← enables the system pulse on pages that include #pulse
+    // on a phone, tables stack: label each cell with its column heading
+    document.querySelectorAll('.prose > table').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')].map(h => h.textContent);
+      t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => { c.dataset.label = heads[i] || ''; }));
     });
   </script>
 
-  <!-- Your own app code (optional; keep after Anime if it uses it) -->
+  <!-- Anime.js (v4 UMD), used by some of the interactive posts -->
+  <script src="{{ get_url(path='vendor/anime/anime.umd.min.js') }}"></script>
   <script src="{{ get_url(path='js/app.js') }}"></script>
 </body>
 </html>

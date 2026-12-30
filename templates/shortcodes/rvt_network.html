@@ -11,7 +11,7 @@
      data-src='{{ get_url(path=data | default(value="data/model_snapshot.json")) }}'></div>
 <div id="rvt-tooltip-{{ id | default(value="a") }}" class="tooltip"></div>
 
-<script src="https://unpkg.com/d3@7"></script>
+<script src="{{ get_url(path='vendor/d3/d3.min.js') }}"></script>
 <script>
 (function mount(containerId, tipId){
   const el = document.getElementById(containerId);

@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>{{ section.title }}</h1>
-  <div class="revitchaos-content">
-    {{ section.content | safe }}
-  </div>
-
+<h1>{{ section.title }}</h1>
+<div class="prose">
+  {{ section.content | safe }}
+</div>
 {% endblock content %}

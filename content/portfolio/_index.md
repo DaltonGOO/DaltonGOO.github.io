@@ -1,14 +1,10 @@
 +++
-title = "Portfolio"
+title = "What I’ve built"
 template = "portfolio.html"
 sort_by = "date"
+description = "Open-source Revit add-ins, Dynamo work and experiments, with what works and what doesn’t yet."
 +++
 
-<a href="/" class="hero-btn" style="margin-bottom:1.5rem;display:inline-block;">Home</a>
+Open-source Revit add-ins, Dynamo work and experiments. Each page says what works and what doesn't yet. If you only want the downloads, they're on [one page](/tools/).
 
-Welcome to my portfolio.  
-I build systems that connect **design, data, and automation**, tools that make complex processes more intelligent, predictable, and scalable across the AEC tech stack.
-
-Each project below represents a piece of that goal. Some started as small utilities, others became frameworks used across teams. Together they reflect how I approach design technology: technically deep, but grounded in how people actually work.
-
----
+I also rolled out Dynamo at two firms and Navisworks at two, with the support, upkeep and usage tracking behind them. That work stays with those firms, so I can't show it here. [This is how I'd do it at yours](/work/).

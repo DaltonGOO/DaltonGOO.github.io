@@ -4,14 +4,14 @@ date = 2026-06-10
 template = "portfolio-page.html"
 draft = false
 extra = { cover = "images/portfolio/revit-orchestrator/cover.svg" }
-summary = "An open-source bridge that lets an LLM drive Revit safely. C#, pyRevit, Dynamo, and workflows become one catalog of schema-validated tools, called over MCP and committed inside real Revit transactions."
+description = "Lets an AI assistant run Revit tools, whether they're C#, pyRevit or Dynamo. Every request is checked before it touches the model."
 +++
 
 Wiring a language model to Revit is easy to do badly. The interesting problem is not getting the model to talk, it is making sure that when it acts, the action is validated, routed to the right engine, run on the right thread, and logged. That boundary between what the model asks for and what actually touches the model is the whole project.
 
 Revit Orchestrator exposes Revit automation, whether it is a C# API command, a pyRevit script, a Dynamo graph, or a composed multi-step workflow, as a single catalog of tools with typed JSON Schemas. Any MCP-aware assistant (Claude, OpenAI, or a local model through Ollama or LM Studio) can call them.
 
-<a href="https://github.com/DaltonGOO/Revit-Orchestrator" class="hero-btn" style="margin:.5rem 0 1rem;display:inline-block;" target="_blank" rel="noopener">View on GitHub &#8594;</a>
+<a href="https://github.com/DaltonGOO/Revit-Orchestrator" class="hero-btn" target="_blank" rel="noopener">View on GitHub &#8594;</a>
 
 <!-- more -->
 
@@ -41,7 +41,7 @@ A single JSON file registers a tool: its schema, its permissions, and which adap
 - **Transaction-safe.** Work executes inside a Revit transaction on the main thread through `ExternalEvent`, never off-thread.
 - **Auditable.** Each call is logged with the model-change delta it produced, so you can see exactly what moved.
 
-The model proposes. A deterministic layer disposes. That split is what makes it safe to point an LLM at a live model.
+The model proposes, and a fixed set of checks decides what runs. I wouldn't point an LLM at a live model without that split. It's an early release, so try it on a copy first.
 
 Architecture, provider setup, and the packaged installer are documented on GitHub and the [project site](https://daltongoo.github.io/Revit-Orchestrator/).
 

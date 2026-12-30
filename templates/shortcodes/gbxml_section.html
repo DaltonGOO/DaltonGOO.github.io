@@ -12,15 +12,15 @@
 
   <div class="gbx-body">
     <svg class="gbx-svg" viewBox="0 0 480 340" role="img" aria-label="Building section">
-      <rect x="0" y="0" width="480" height="340" fill="#0b1220"/>
+      <rect x="0" y="0" width="480" height="340" fill="#2a2d31"/>
       <!-- rooms -->
-      <rect x="60" y="40" width="360" height="90" fill="#1d3a5f" stroke="#6ea8fe" stroke-width="1.5"/>
-      <rect x="60" y="175" width="360" height="115" fill="#1d3a5f" stroke="#6ea8fe" stroke-width="1.5"/>
+      <rect x="60" y="40" width="360" height="90" fill="#33383e" stroke="#c3cfdb" stroke-width="1.5"/>
+      <rect x="60" y="175" width="360" height="115" fill="#33383e" stroke="#c3cfdb" stroke-width="1.5"/>
       <text x="72" y="60" class="gbx-lbl">Room 201</text>
       <text x="72" y="195" class="gbx-lbl">Room 101</text>
       <!-- exterior walls -->
-      <rect x="52" y="40" width="8" height="250" fill="#3b5578"/>
-      <rect x="420" y="40" width="8" height="250" fill="#3b5578"/>
+      <rect x="52" y="40" width="8" height="250" fill="#7d868f"/>
+      <rect x="420" y="40" width="8" height="250" fill="#7d868f"/>
 
       <!-- plenum gap: off = unresolved, on = synthesized -->
       <g class="v plen-off">
@@ -68,16 +68,16 @@
 </div>
 
 <style>
-.gbx{border:1px solid #dbe4d9;border-radius:14px;background:#fff;margin:1.5rem 0;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.gbx-top{padding:1rem 1.25rem;background:linear-gradient(135deg,#b45309,#0f766e);color:#fff}
+.gbx{border:1px solid #c3cfdb;border-radius:4px;background:#fff;margin:1.5rem 0;overflow:hidden;font-family:inherit}
+.gbx-top{padding:1rem 1.25rem;background:#222;color:#fff}
 .gbx-top h3{margin:0 0 .35rem;font-size:1.15rem}
 .gbx-top p{margin:0;font-size:.9rem;opacity:.93;line-height:1.5}
-.gbx-controls{display:flex;flex-wrap:wrap;gap:1rem;padding:.9rem 1.25rem;background:#f7faf6;border-bottom:1px solid #eaf0e7}
-.gbx-controls label{font-size:.84rem;color:#334155;display:flex;align-items:center;gap:.4rem;cursor:pointer}
-.gbx-controls input{accent-color:#0f766e;width:15px;height:15px}
+.gbx-controls{display:flex;flex-wrap:wrap;gap:1rem;padding:.9rem 1.25rem;background:#f4f7f9;border-bottom:1px solid #c3cfdb}
+.gbx-controls label{font-size:.95rem;color:#334155;display:flex;align-items:center;gap:.4rem;cursor:pointer}
+.gbx-controls input{accent-color:#0062b8;width:15px;height:15px}
 .gbx-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
 @media(max-width:640px){.gbx-body{grid-template-columns:1fr}}
-.gbx-svg{width:100%;height:auto;display:block;background:#0b1220}
+.gbx-svg{width:100%;height:auto;display:block;background:#2a2d31}
 .gbx-lbl{fill:#cfe0ff;font:600 12px system-ui}
 .gbx-plbl{fill:#fcd34d;font:600 12px system-ui}
 .gbx-warn{fill:#fca5a5;font:600 10.5px system-ui}
@@ -89,7 +89,7 @@
 .gbx:not(.adj) .adj-off{display:inline}
 .gbx.open .open-on{display:inline}
 .gbx:not(.open) .open-off{display:inline}
-.gbx-code{margin:0;background:#0b1220;color:#e2e8f0;padding:1rem;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:auto;border-left:1px solid #1e293b}
+.gbx-code{margin:0;background:#2a2d31;color:#e2e8f0;padding:1rem;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:auto;border-left:1px solid #454b52}
 .gbx-code .t{color:#7dd3fc}.gbx-code .a{color:#fcd34d}.gbx-code .s{color:#86efac}.gbx-code .c{color:#64748b}.gbx-code .bad{color:#fca5a5}
 </style>
 

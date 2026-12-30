@@ -1,4 +1,6 @@
 base_url = "https://daltongoo.github.io/"
+title = "The BIM Coordinator"
+description = "I build Revit and Dynamo tools for MEP firms, and get people using them."
 
 compile_sass = true
 minify_html = true
@@ -9,3 +11,14 @@ build_search_index = true
 highlight_code = true
 highlight_theme = "base16-ocean-dark"
 smart_punctuation = true
+
+[extra]
+email = "dalton.c.goodwin@gmail.com"
+# true shows a dotted line under words only Dalton can confirm. Set to false before going live.
+review = false
+nav = [
+  { name = "Work with me", path = "work/" },
+  { name = "Portfolio", path = "portfolio/" },
+  { name = "Blog", path = "blog/" },
+  { name = "About", path = "about/" },
+]
